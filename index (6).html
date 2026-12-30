@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Please Continue...</title>
+  <style>
+    :root {
+      --whispy-blue: #BFCFDE;
+      --sangria: #940400;
+      --cosmic-latte: #FFF8E6;
+      --coffee-bean: #2D120D;
+      --deep-black: #0B0B0B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(135deg, #BFCFDE 0%, #D9E2EA 48%, #EFE5D1 100%);
+      color: var(--coffee-bean);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* ================= AMBIENT BACKGROUND & FLOWERS ================= */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.45;
+      animation: driftOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: var(--cosmic-latte);
+      top: -60px;
+      left: -50px;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: rgba(148, 4, 0, 0.16);
+      bottom: -90px;
+      right: -70px;
+      animation-delay: -5s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.08); }
+    }
+
+    .floral-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .corner-blossom {
+      position: absolute;
+      opacity: 0.9;
+      filter: drop-shadow(0 12px 24px rgba(45, 18, 13, 0.18));
+    }
+
+    .blossom-tl {
+      top: -28px;
+      left: -28px;
+      width: 250px;
+      animation: swayFlower 8s ease-in-out infinite alternate;
+    }
+
+    .blossom-br {
+      bottom: -28px;
+      right: -28px;
+      width: 270px;
+      animation: swayFlowerReverse 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes swayFlower {
+      0% { transform: rotate(-3deg) translateY(0px); }
+      100% { transform: rotate(4deg) translateY(8px); }
+    }
+
+    @keyframes swayFlowerReverse {
+      0% { transform: rotate(3deg) translateY(0px); }
+      100% { transform: rotate(-4deg) translateY(-8px); }
+    }
+
+    .falling-petal {
+      position: absolute;
+      top: -40px;
+      pointer-events: none;
+      opacity: 0.85;
+      animation: fallAndSway linear infinite;
+    }
+
+    @keyframes fallAndSway {
+      0% { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      50% { transform: translateY(50vh) translateX(40px) rotate(180deg); }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(108vh) translateX(-20px) rotate(360deg); opacity: 0; }
+    }
+
+    /* ================= MUSIC BAR ================= */
+    .music-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(255, 248, 230, 0.92);
+      color: var(--coffee-bean);
+      border: 1.5px solid var(--coffee-bean);
+      padding: 6px 14px;
+      border-radius: 30px;
+      box-shadow: 0 4px 16px rgba(45, 18, 13, 0.15);
+      font-size: 0.85rem;
+    }
+
+    .music-bar button {
+      background: var(--sangria);
+      color: var(--cosmic-latte);
+      border: none;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* ================= PAGE 1: PROMPT & DODGING BUTTON ================= */
+    #page1 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      width: 100%;
+      max-width: 600px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 5;
+    }
+
+    .doodle-container {
+      width: 215px;
+      margin-bottom: 1.4rem;
+      animation: float 3s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(255, 248, 230, 0.88) 35%, rgba(255, 248, 230, 0) 72%);
+      padding: 12px;
+      border-radius: 50%;
+    }
+
+    .doodle-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .prompt-text {
+      font-size: 2.2rem;
+      font-style: italic;
+      color: var(--coffee-bean);
+      margin-bottom: 2.1rem;
+      text-shadow: 0 2px 10px rgba(255, 248, 230, 0.9);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 60px;
+      width: 100%;
+    }
+
+    .btn {
+      font-family: 'Georgia', serif;
+      font-size: 1.15rem;
+      padding: 0.85rem 2.4rem;
+      border-radius: 50px;
+      border: 2px solid var(--coffee-bean);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: var(--sangria);
+      color: var(--cosmic-latte);
+      border-color: var(--sangria);
+      box-shadow: 0 6px 20px rgba(148, 4, 0, 0.35);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.06);
+      background-color: #7a0300;
+    }
+
+    #noBtn {
+      background-color: var(--cosmic-latte);
+      color: var(--deep-black);
+      border-color: var(--coffee-bean);
+      position: relative;
+      z-index: 50;
+      transition: left 0.18s ease-out, top 0.18s ease-out;
+    }
+
+    /* ================= PAGE 2: ENVELOPE & LETTER ================= */
+    #page2 {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      padding: 3rem 1rem 4.5rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    #envelopeWrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: transform 0.35s ease;
+    }
+
+    #envelopeWrapper:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    .envelope {
+      width: 340px;
+      height: 230px;
+      background-color: #DFD2BC;
+      border: 2px solid var(--coffee-bean);
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 0 20px 42px rgba(45, 18, 13, 0.28);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 170px solid transparent;
+      border-right: 170px solid transparent;
+      border-top: 125px solid #CBBBA0;
+      z-index: 2;
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 170px solid #D6C7AE;
+      border-right: 170px solid #D6C7AE;
+      border-bottom: 115px solid #C6B598;
+      z-index: 1;
+    }
+
+    .wax-seal {
+      width: 58px;
+      height: 58px;
+      background-color: var(--sangria);
+      border-radius: 50%;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cosmic-latte);
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(11, 11, 11, 0.35);
+      border: 2px solid #680200;
+    }
+
+    .tap-hint {
+      margin-top: 1.3rem;
+      font-style: italic;
+      color: var(--sangria);
+      font-weight: bold;
+      font-size: 1.05rem;
+      background: rgba(255, 248, 230, 0.82);
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+
+    #letterCard {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      background-color: #E3D7C3;
+      color: var(--coffee-bean);
+      border: 1px solid #C2B299;
+      box-shadow: 0 24px 55px rgba(45, 18, 13, 0.32);
+      position: relative;
+      clip-path: polygon(50% 0%, 100% 11%, 100% 100%, 0% 100%, 0% 11%);
+      padding-top: 4.5rem;
+      animation: unfoldLetter 0.85s ease forwards;
+    }
+
+    @keyframes unfoldLetter {
+      0% { opacity: 0; transform: scaleY(0.25) translateY(-40px); }
+      100% { opacity: 1; transform: scaleY(1) translateY(0); }
+    }
+
+    .flap-header {
+      text-align: center;
+      padding: 1.2rem 2rem 1.8rem;
+    }
+
+    .watercolor-stain {
+      display: inline-block;
+      background: radial-gradient(ellipse at center, rgba(148, 4, 0, 0.22) 0%, rgba(45, 18, 13, 0.14) 60%, transparent 78%);
+      padding: 1rem 2.8rem;
+      border-radius: 50%;
+    }
+
+    .flap-title {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Georgia', cursive;
+      font-size: 2.5rem;
+      color: var(--coffee-bean);
+      font-weight: normal;
+    }
+
+    .fold-crease {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(45, 18, 13, 0.25), transparent);
+    }
+
+    .letter-middle {
+      padding: 1.6rem 1.5rem;
+      background-color: rgba(255, 248, 230, 0.45);
+    }
+
+    .inner-paper {
+      background-color: #D7C6AC;
+      border: 1px solid rgba(45, 18, 13, 0.15);
+      padding: 1.5rem 1.3rem 1.3rem 1.3rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .flower-slot {
+      width: 95px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding-top: 0.4rem;
+    }
+
+    .flower-img-wrap {
+      width: 88px;
+      min-height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flower-img-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 185px;
+      object-fit: contain;
+      filter: drop-shadow(2px 4px 5px rgba(45, 18, 13, 0.28));
+    }
+
+    .washi-tape {
+      width: 44px;
+      height: 14px;
+      background-color: rgba(191, 207, 222, 0.78);
+      border-left: 1px dashed rgba(45, 18, 13, 0.2);
+      border-right: 1px dashed rgba(45, 18, 13, 0.2);
+      position: absolute;
+      z-index: 4;
+    }
+
+    .flower-tape {
+      top: 52%;
+      transform: rotate(-6deg);
+    }
+
+    .letter-body {
+      flex: 1;
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--coffee-bean);
+      white-space: pre-wrap;
+    }
+
+    .spotify-strip {
+      margin-top: 1.1rem;
+      background-color: var(--cosmic-latte);
+      border: 1px solid rgba(45, 18, 13, 0.2);
+      border-radius: 6px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spotify-icon {
+      width: 22px;
+      height: 22px;
+      background-color: var(--deep-black);
+      color: var(--cosmic-latte);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    .soundwaves {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .soundwaves span {
+      display: block;
+      width: 3px;
+      background-color: var(--deep-black);
+      border-radius: 2px;
+    }
+
+    .lace-divider {
+      height: 24px;
+      background-color: var(--cosmic-latte);
+      background-image:
+        radial-gradient(circle at 12px 12px, transparent 5px, var(--cosmic-latte) 6px),
+        radial-gradient(circle at 12px 0px, var(--whispy-blue) 4px, transparent 5px);
+      background-size: 24px 24px;
+      border-top: 1px dashed rgba(45, 18, 13, 0.25);
+      border-bottom: 1px dashed rgba(45, 18, 13, 0.25);
+    }
+
+    .letter-bottom {
+      padding: 1.8rem 1.4rem 2.2rem;
+    }
+
+    .polaroid-trio {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 1.5rem;
+    }
+
+    .polaroid {
+      background-color: var(--cosmic-latte);
+      padding: 8px 8px 24px 8px;
+      border: 1px solid rgba(45, 18, 13, 0.18);
+      box-shadow: 0 6px 14px rgba(11, 11, 11, 0.22);
+      width: 134px;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-4deg); }
+    .polaroid:nth-child(2) { transform: rotate(3deg) translateY(8px); }
+    .polaroid:nth-child(3) { transform: rotate(-2.5deg); }
+
+    .polaroid:hover {
+      transform: scale(1.06) rotate(0deg);
+      z-index: 10;
+    }
+
+    .polaroid .washi-tape {
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      background-color: rgba(148, 4, 0, 0.35);
+    }
+
+    .polaroid-img {
+      width: 100%;
+      height: 116px;
+      background-color: var(--whispy-blue);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .polaroid-caption {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      text-align: center;
+      color: var(--coffee-bean);
+      font-style: italic;
+    }
+
+    .bottom-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 0.5rem;
+    }
+
+    .footer-note {
+      font-family: 'Brush Script MT', 'Georgia', cursive;
+      font-size: 1.55rem;
+      color: var(--sangria);
+    }
+
+    .footer-date {
+      font-size: 0.85rem;
+      color: var(--coffee-bean);
+      letter-spacing: 1px;
+    }
+
+    /* ================= EXIT MODAL ================= */
+    #exitModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 11, 11, 0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background-color: var(--cosmic-latte);
+      color: var(--coffee-bean);
+      border: 2px solid var(--sangria);
+      border-radius: 14px;
+      padding: 2rem 1.8rem;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .modal-box h2 {
+      color: var(--sangria);
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-box p {
+      margin-bottom: 1.4rem;
+      line-height: 1.5;
+    }
+
+    .modal-box button {
+      background-color: var(--sangria);
+      color: var(--cosmic-latte);
+      border: none;
+      padding: 0.65rem 1.8rem;
+      border-radius: 30px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs & Flowers -->
+  <div class="bg-ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="floral-layer" id="floralLayer">
+    <svg class="corner-blossom blossom-tl" viewBox="0 0 300 300">
+      <defs>
+        <radialGradient id="sangriaPetal" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#C81D18"/>
+          <stop offset="55%" stop-color="#940400"/>
+          <stop offset="100%" stop-color="#4A0200"/>
+        </radialGradient>
+        <radialGradient id="creamPetal" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#FFF8E6"/>
+          <stop offset="70%" stop-color="#EADAC0"/>
+          <stop offset="100%" stop-color="#C8B496"/>
+        </radialGradient>
+        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6B7D6E"/>
+          <stop offset="100%" stop-color="#2D120D"/>
+        </linearGradient>
+      </defs>
+      <path d="M120 90 C180 50, 240 70, 255 110 C210 120, 160 115, 120 90 Z" fill="url(#leafGrad)" opacity="0.85"/>
+      <path d="M85 135 C55 195, 75 245, 115 260 C125 215, 115 170, 85 135 Z" fill="url(#leafGrad)" opacity="0.85"/>
+      <g transform="translate(105, 105)">
+        <ellipse cx="0" cy="-48" rx="34" ry="44" fill="url(#sangriaPetal)" transform="rotate(-15)"/>
+        <ellipse cx="44" cy="-22" rx="36" ry="42" fill="url(#sangriaPetal)" transform="rotate(35)"/>
+        <ellipse cx="38" cy="34" rx="35" ry="44" fill="url(#sangriaPetal)" transform="rotate(85)"/>
+        <ellipse cx="-24" cy="44" rx="36" ry="42" fill="url(#sangriaPetal)" transform="rotate(140)"/>
+        <ellipse cx="-48" cy="-12" rx="34" ry="44" fill="url(#sangriaPetal)" transform="rotate(-75)"/>
+        <circle cx="0" cy="0" r="16" fill="#5E0200"/>
+      </g>
+      <g transform="translate(195, 65) scale(0.62)">
+        <ellipse cx="0" cy="-38" rx="28" ry="36" fill="url(#creamPetal)"/>
+        <ellipse cx="36" cy="-12" rx="28" ry="36" fill="url(#creamPetal)" transform="rotate(72)"/>
+        <ellipse cx="22" cy="32" rx="28" ry="36" fill="url(#creamPetal)" transform="rotate(144)"/>
+        <ellipse cx="-22" cy="32" rx="28" ry="36" fill="url(#creamPetal)" transform="rotate(216)"/>
+        <ellipse cx="-36" cy="-12" rx="28" ry="36" fill="url(#creamPetal)" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="14" fill="#940400"/>
+      </g>
+    </svg>
+
+    <svg class="corner-blossom blossom-br" viewBox="0 0 300 300">
+      <path d="M180 210 C120 250, 60 230, 45 190 C90 180, 140 185, 180 210 Z" fill="url(#leafGrad)" opacity="0.85"/>
+      <path d="M215 165 C245 105, 225 55, 185 40 C175 85, 185 130, 215 165 Z" fill="url(#leafGrad)" opacity="0.85"/>
+      <g transform="translate(195, 195)">
+        <ellipse cx="0" cy="-48" rx="34" ry="44" fill="url(#sangriaPetal)" transform="rotate(15)"/>
+        <ellipse cx="44" cy="-22" rx="36" ry="42" fill="url(#sangriaPetal)" transform="rotate(65)"/>
+        <ellipse cx="38" cy="34" rx="35" ry="44" fill="url(#sangriaPetal)" transform="rotate(115)"/>
+        <ellipse cx="-24" cy="44" rx="36" ry="42" fill="url(#sangriaPetal)" transform="rotate(165)"/>
+        <ellipse cx="-48" cy="-12" rx="34" ry="44" fill="url(#sangriaPetal)" transform="rotate(-45)"/>
+        <circle cx="0" cy="0" r="15" fill="#4A0200"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 1. SONG: Put your MP3 in the same folder and name it "song.mp3"           -->
+  <!-- ========================================================================= -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Music Play/Pause Button -->
+  <div class="music-bar">
+    <button id="musicBtn" onclick="toggleMusic()">Play Music</button>
+  </div>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div id="page1">
+    <div class="doodle-container">
+      <!-- Doodle saved as doodle.png in the same folder -->
+      <img src="doodle.png" alt="Cute pleading doodle" />
+    </div>
+    <h1 class="prompt-text">Please continue...</h1>
+    <div class="button-group">
+      <button class="btn" id="yesBtn" onclick="goToPage2()">Yes</button>
+      <button class="btn" id="noBtn">Noo</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div id="page2">
+    <!-- Closed Envelope -->
+    <div id="envelopeWrapper" onclick="openEnvelope()">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-bottom"></div>
+        <div class="wax-seal">&#10084;</div>
+      </div>
+      <p class="tap-hint">Click the envelope to open your letter...</p>
+    </div>
+
+    <!-- Opened Letter Card -->
+    <div id="letterCard">
+      <div class="flap-header">
+        <div class="watercolor-stain">
+          <!-- 2. LETTER TITLE: Change heading text below -->
+          <h2 class="flap-title">I'm truly sorry</h2>
+        </div>
+      </div>
+
+      <div class="fold-crease"></div>
+
+      <div class="letter-middle">
+        <div class="inner-paper">
+          <!-- 3. FLOWER IMAGE: Put your flower image in the folder as "flower.png" -->
+          <div class="flower-slot">
+            <div class="washi-tape flower-tape"></div>
+            <div class="flower-img-wrap">
+              <img src="flower.png" alt="Flower" />
+            </div>
+          </div>
+
+          <!-- 4. APOLOGY MESSAGE: Edit your letter text below -->
+          <div class="letter-body">I am genuinly sorry for going against your sayings. I will give my best to not make you upset further afterwards in anycase. Give me a chance.Miss you alot. Lets do a meni-pedi!Spa tonight.Love you!</div>
+        </div>
+
+        <div class="spotify-strip">
+          <div class="spotify-icon">&#9835;</div>
+          <div class="soundwaves" id="waveBars"></div>
+        </div>
+      </div>
+
+      <div class="lace-divider"></div>
+
+      <!-- 5. THREE PHOTOS: Name them "photo1.jpg", "photo2.jpg", "photo3.jpg" -->
+      <div class="letter-bottom">
+        <div class="polaroid-trio">
+          <div class="polaroid">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img">
+              <img src="photo1.jpg" alt="Memory 1" />
+            </div>
+            <div class="polaroid-caption">Please maan jayain &hearts;</div>
+          </div>
+
+          <div class="polaroid">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img">
+              <img src="photo2.jpg" alt="Memory 2" />
+            </div>
+            <div class="polaroid-caption">Bara sa Sorry</div>
+          </div>
+
+          <div class="polaroid">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img">
+              <img src="photo3.jpg" alt="Memory 3" />
+            </div>
+            <div class="polaroid-caption">Pleaseeeeeeeeee</div>
+          </div>
+        </div>
+
+        <!-- 6. SIGNATURE & DATE: Edit bottom text below -->
+        <div class="bottom-footer">
+          <div class="footer-note">Forever sorry &hearts;</div>
+          <div class="footer-date">30.12.2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exit Warning Modal -->
+  <div id="exitModal">
+    <div class="modal-box">
+      <h2>Wait a second...</h2>
+      <p>Please go through the whole website first.</p>
+      <button onclick="closeExitModal()">Okay, I'll stay</button>
+    </div>
+  </div>
+
+  <script>
+    let completedWebsite = false;
+    let isPlaying = false;
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    // Drifting flower petals
+    const floralLayer = document.getElementById('floralLayer');
+    const petalColors = ['#940400', '#B5120D', '#FFF8E6', '#EADAC0'];
+    for (let i = 0; i < 20; i++) {
+      const petal = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      petal.setAttribute('viewBox', '0 0 30 40');
+      petal.setAttribute('class', 'falling-petal');
+      const size = Math.random() * 14 + 12;
+      petal.style.width = size + 'px';
+      petal.style.height = size * 1.3 + 'px';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = Math.random() * 9 + 8 + 's';
+      petal.style.animationDelay = Math.random() * 10 + 's';
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M15 2 C25 10, 28 28, 15 38 C2 28, 5 10, 15 2 Z');
+      path.setAttribute('fill', petalColors[i % petalColors.length]);
+      petal.appendChild(path);
+      floralLayer.appendChild(petal);
+    }
+
+    // Soundwave bars
+    const waveContainer = document.getElementById('waveBars');
+    const heights = [6, 14, 10, 18, 8, 16, 12, 20, 9, 15, 7, 19, 13, 17, 8, 14, 11, 16, 7, 12];
+    heights.forEach(function (h) {
+      const bar = document.createElement('span');
+      bar.style.height = h + 'px';
+      waveContainer.appendChild(bar);
+    });
+
+    // Dodging "Noo" button
+    const noBtn = document.getElementById('noBtn');
+    function moveNoButton() {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 30;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 30;
+      const randomX = Math.max(15, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(15, Math.floor(Math.random() * maxY));
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', function (e) {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // Play / Pause Song
+    function startMusic() {
+      bgMusic.volume = 0.8;
+      bgMusic.play().then(function () {
+        isPlaying = true;
+        musicBtn.textContent = 'Pause Music';
+      }).catch(function () {
+        isPlaying = false;
+        musicBtn.textContent = 'Play Music';
+      });
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.textContent = 'Play Music';
+      } else {
+        startMusic();
+      }
+    }
+
+    // Click Yes -> Start music & go to Page 2
+    function goToPage2() {
+      startMusic();
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'flex';
+    }
+
+    // Click Envelope -> Open Letter
+    function openEnvelope() {
+      document.getElementById('envelopeWrapper').style.display = 'none';
+      document.getElementById('letterCard').style.display = 'block';
+      completedWebsite = true;
+    }
+
+    // Exit Warning
+    window.addEventListener('beforeunload', function (e) {
+      if (!completedWebsite) {
+        const msg = 'Please go through the whole website first.';
+        e.preventDefault();
+        e.returnValue = msg;
+        return msg;
+      }
+    });
+
+    document.addEventListener('mouseleave', function (e) {
+      if (e.clientY <= 0 && !completedWebsite) {
+        document.getElementById('exitModal').style.display = 'flex';
+      }
+    });
+
+    function closeExitModal() {
+      document.getElementById('exitModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
